@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>AutoVideo</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><strong><i>▶</i> AutoVideo</strong><span>Trình tải video</span></header>
+<main>
+<section id="update" hidden>
+<b id="updateTitle"></b>
+<p id="updateNews"></p>
+<button class="main wide" id="updateNow">Cập nhật ngay</button>
+</section>
+<section id="stats" hidden>
+<div class="line"><b id="count"></b><small id="state"></small></div>
+<progress max="1" value="0"></progress>
+<div id="summary"></div>
+<div id="active"></div>
+<div class="row"><button id="pause">Tạm dừng</button><button id="stop">Bỏ hàng chờ</button><button id="retry">Thử lại file lỗi</button></div>
+<div id="errors"></div>
+</section>
+<section id="choose">
+<b>Video trên Google Drive</b>
+<button class="main" id="auto">Tải tự động<small>Từ trang này, tự sang trang tiếp đến hết</small></button><button class="wide" id="selected">Tải video đã chọn</button>
+<button class="wide" id="missing">Tải các video còn sót</button>
+
+<button class="wide" id="page">Tải trang đang mở</button>
+<div id="preview" hidden><p id="description"></p><div class="row"><button class="main" id="go">Bắt đầu</button><button id="back">Hủy</button></div></div>
+</section>
+<button class="wide" id="explore">📂 Mở thư mục chứa video</button>
+<div role="status" id="note"></div>
+<footer>Lưu vào <b id="where">thư mục bạn chọn</b> \ ngày-tháng-năm · 3 luồng<br>Video đã có trong thư mục này sẽ được bỏ qua.<br>Giữ mở tab AutoVideo và <a href="#" id="open">tab đang tải</a>.</footer>
+<div class="line" id="version"><small>Phiên bản <b id="own"></b></small><button id="checkUpdate">Kiểm tra bản mới</button></div>
+</main>
+<script src="page.js"></script><script src="library.js"></script><script src="update.js"></script><script src="popup.js"></script></body></html>

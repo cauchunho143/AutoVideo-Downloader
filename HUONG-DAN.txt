@@ -1,0 +1,70 @@
+AUTOVIDEO  •  TRÌNH TẢI VIDEO 1.5.0
+
+Cài trên máy tính
+
+1. Nếu nhận file ZIP, giải nén trước. Giữ thư mục tiện ích ở vị trí cố định.
+2. Mở trang quản lý tiện ích của trình duyệt.
+   Cốc Cốc    coccoc://extensions
+   Chrome     chrome://extensions
+   Edge       edge://extensions
+3. Bật Chế độ dành cho nhà phát triển. Chọn Tải tiện ích đã giải nén (Load unpacked).
+4. Chọn thư mục AutoVideo-Downloader có file manifest.json. Ghim tiện ích lên thanh công cụ.
+
+Sử dụng
+
+1. Đăng nhập https://autovideo.tech và mở Tác vụ. Giữ tab này mở trong lúc tải.
+2. Chọn video hoặc đặt bộ lọc. Bấm biểu tượng tiện ích ở thanh công cụ.
+3. Chọn một trong các cách tải.
+   • Tải video đã chọn dùng những ô đã đánh dấu.
+   • Tải các video còn sót đếm mọi video theo bộ lọc, so với video đã có trong máy, rồi chỉ tải phần thiếu.
+   • Tải tự động (nút lớn trên cùng): bắt đầu từ trang đang mở, tự bấm qua từng trang đến trang cuối, gom hết video rồi tải.
+     Giữ popup mở và không đổi bộ lọc trong lúc chuyển trang.
+     Admin nên lọc theo người dùng hoặc ngày để tránh tải toàn bộ kho.
+   • Tải trang đang mở dùng các video đủ điều kiện trên trang đang mở.
+4. Tiện ích mở một tab "AutoVideo" để tải. Lần đầu, bấm Chọn thư mục lưu video trong tab đó,
+   chọn thư mục (ví dụ E:\Video TOOL WAN) và đồng ý cho phép chỉnh sửa. Sau khi mở lại trình duyệt có thể phải bấm Cho phép lại.
+   Giữ mở tab này và tab autovideo.tech đến khi tải xong. Có thể chuyển sang tab khác.
+5. File được lưu vào thư mục bạn chọn, trong thư mục mang tên ngày tải, ví dụ 24-12-2026.
+   Ngày lấy theo đồng hồ máy tính. Windows không cho dùng dấu / trong tên thư mục nên dùng dấu gạch ngang.
+   Muốn lưu chỗ khác, bấm Đổi thư mục ở cuối tab tải.
+   Tiện ích tự ghi file, nên video không hiện trong danh sách tải của trình duyệt.
+   Đừng dùng nút tải của chính website: video tải bằng nút đó sẽ vào thư mục Downloads.
+6. Nút Mở thư mục chứa video mở thư mục bằng File Explorer. Trước lần dùng đầu tiên, bấm đúp
+   file CAI-NUT-MO-THU-MUC.cmd một lần. Máy có E:\Video TOOL WAN thì dùng thư mục đó, máy khác thì dán đường dẫn. Trình duyệt có thể hỏi mở Windows Explorer, chọn đồng ý.
+
+Không tải trùng
+
+• Trước khi tải, tiện ích đọc tên và dung lượng các video trong thư mục lưu, kể cả thư mục của những ngày trước.
+  Có rồi thì bỏ qua (ghi là "đã có sẵn"). Bạn xóa file thì lần sau video đó được tải lại.
+• Đổi tên video hoặc chuyển ra ngoài thư mục lưu thì tiện ích coi như đã mất.
+• Chỉ tính video nằm trong thư mục lưu. Video đang ở nơi khác (ví dụ Downloads) vẫn được tải vào thư mục lưu.
+• Tab tải ghi rõ từng video vừa lưu hoặc đã có sẵn ở đâu.
+
+Cập nhật
+
+• Mỗi lần mở, tiện ích so phiên bản với GitHub. Có bản mới thì phải cập nhật trước khi tải tiếp.
+  Bấm Kiểm tra bản mới để kiểm tra bất cứ lúc nào. Mất mạng thì vẫn dùng được bản hiện tại.
+• Bấm Cập nhật ngay. Lần đầu, chọn thư mục của tiện ích (có file manifest.json) và cho phép chỉnh sửa.
+  Tiện ích tải bản mới, kiểm tra từng file, ghi đè rồi tự khởi động lại.
+• Không được thì tải file ZIP từ https://github.com/cauchunho143/AutoVideo-Downloader, giải nén đè lên thư mục cũ
+  rồi bấm nút tải lại ở trang quản lý tiện ích.
+
+Khi có lỗi
+
+• Tiện ích chạy tối đa 3 file cùng lúc. Lỗi mạng có thể được thử lại tối đa 3 lần.
+• Chỉ tính hoàn thành khi file ghi xong và kích thước trùng số byte của video. File tải dở bị xóa.
+  Không kiểm tra nội dung bằng mã băm.
+• Lỡ đóng tab tải thì mở lại tiện ích và bấm Tiếp tục. File 0 byte còn sót sẽ được ghi đè.
+• Nếu Drive yêu cầu xác nhận, chọn Mở Drive riêng và chỉ tải nếu tin cậy tệp.
+  File tải thủ công ở tab khác không tự cộng vào bộ đếm của tiện ích.
+• Tạm dừng chỉ ngừng cấp file mới. Bỏ hàng chờ giữ nguyên các file đang tải.
+  Khi mất phiên, mở lại tab AutoVideo, đăng nhập và bấm Tiếp tục.
+• Khi lô kết thúc, bấm Thử lại file lỗi nếu cần. Lô mới thay thế danh sách của lô cũ.
+• Chỉ áp dụng cho video Drive của AutoVideo. Không áp dụng cho Kling hoặc ảnh.
+
+Quyền và dữ liệu
+
+Quyền scripting và quyền trên hai
+tên miền AutoVideo dùng để lấy lựa chọn, bộ lọc và link theo phiên đăng nhập của bạn. Quyền trên Google Drive
+dùng để tải video. Tiện ích chỉ đọc và ghi trong thư mục bạn chọn. Storage lưu hàng đợi trên máy.
+Không cần nhập mật khẩu, không lưu link Drive trong hàng đợi và không trung chuyển video qua VPS.

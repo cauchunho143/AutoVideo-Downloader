@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>AutoVideo • Cập nhật</title><link rel="stylesheet" href="popup.css"></head>
+<body class="tab">
+<header><strong><i>▶</i> AutoVideo</strong><span>Phiên bản đang dùng: <b id="own"></b></span></header>
+<main>
+<section>
+<b id="title">Đang kiểm tra…</b>
+<p id="news"></p>
+<button class="main wide" id="install" hidden>Cập nhật ngay</button>
+<button class="wide" id="check">Kiểm tra bản mới</button>
+<div role="status" id="note"></div>
+</section>
+<section id="manual" hidden>
+<b>Lần đầu cập nhật</b>
+<p>Trình duyệt sẽ hỏi thư mục của tiện ích: chọn thư mục <b>AutoVideo-Downloader</b> bạn đã dùng khi cài (có file manifest.json) rồi đồng ý cho phép chỉnh sửa. Lần sau chỉ cần bấm một nút.</p>
+<p>Nếu không cập nhật được: <a id="zip" href="#">tải file ZIP</a>, giải nén đè lên thư mục cũ, rồi bấm nút dưới.</p>
+<button class="wide" id="reload">Đã giải nén, khởi động lại tiện ích</button>
+</section>
+</main>
+<script src="library.js"></script><script src="update.js"></script></body></html>

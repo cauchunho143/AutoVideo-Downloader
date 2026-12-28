@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>AutoVideo • Đang tải</title><link rel="stylesheet" href="popup.css"></head>
+<body class="tab">
+<header><strong><i>▶</i> AutoVideo</strong><span>Giữ tab này mở trong lúc tải</span></header>
+<main>
+<section id="folder" hidden>
+<b id="folderTitle"></b>
+<p id="folderText"></p>
+<button class="main wide" id="allow"></button>
+</section>
+<section id="stats" hidden>
+<div class="line"><b id="count"></b><small id="state"></small></div>
+<progress max="1" value="0"></progress>
+<div id="summary"></div>
+<div id="active"></div>
+<div class="row"><button id="pause">Tạm dừng</button><button id="stop">Bỏ hàng chờ</button><button id="retry">Thử lại file lỗi</button></div>
+<div id="errors"></div>
+<div id="files" hidden></div>
+</section>
+<button class="wide" id="explore">📂 Mở thư mục chứa video</button>
+<div role="status" id="note"></div>
+<footer>Thư mục lưu: <b id="where">chưa chọn</b> \ ngày-tháng-năm · <a href="#" id="change">Đổi thư mục</a><br>Bạn có thể chuyển sang tab khác, nhưng đừng đóng tab này hoặc tab AutoVideo.</footer>
+</main>
+<script src="page.js"></script><script src="library.js"></script><script src="download.js"></script></body></html>

@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+body{margin:0;width:376px;font:14px/1.5 "Segoe UI",sans-serif;color:#18332f;background:#f4f7f7}
+header,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:15px 18px;background:#103b36;color:#fff}
+strong{font-size:18px;letter-spacing:-.5px}i{font-style:normal;color:#84edd1;font-size:15px;margin-right:5px}
+header span{font-size:12px;color:#c3e9df}main{padding:14px}
+section{border:1px solid #dce6e4;border-radius:14px;background:white;padding:15px;margin-bottom:10px}
+button{font:600 13px "Segoe UI",sans-serif;padding:10px 8px;background:#f1f6f5;color:#124f45;cursor:pointer;border:1px solid #d7e5e2;border-radius:9px;flex:1}
+button:hover{filter:brightness(.94)}button:disabled{opacity:.5;cursor:wait}
+.main{background:#087a68;color:#fff;border-color:#087a68}
+#auto{width:100%;padding:18px 12px;margin:12px 0 6px;font-size:19px;line-height:1.3;border-radius:12px;box-shadow:0 4px 12px #087a6859}#auto small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:#e0f5ef}.wide{width:100%;margin-top:8px}
+#update{border:2px solid #ad4216}#updateNews,#news{white-space:pre-line;margin:6px 0}#version{margin-top:10px}#version button{flex:none;padding:6px 10px}
+.tab{width:auto;max-width:640px;margin:32px auto}#folder{border:2px solid #087a68}#folder p{margin:8px 0}
+a{color:#087a68}
+.row{margin-top:8px}progress{accent-color:#087a68;width:100%;height:12px;margin:12px 0 6px}
+#summary,footer,small{color:#536b66;font-size:12px}
+#count{font-size:18px}#note:empty{display:none}
+#note,#preview{border-radius:9px;background:#fff3d8;color:#71451b;font-size:13px;margin:10px 0;padding:10px}
+p{margin:0}#errors,#files{max-height:164px;overflow:auto}#files{max-height:320px;margin-top:10px}
+.file{padding:6px 0;border-bottom:1px solid #eee;font-size:12px;overflow-wrap:anywhere}
+.file button{padding:3px 7px;font-size:12px;margin-top:3px}
+#errors .file{color:#9d441b}footer{padding:2px 3px}

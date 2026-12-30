@@ -1,13 +1,13 @@
 {
-    "version":  "1.5.0",
-    "notes":  "• Tự kiểm tra bản mới và cập nhật ngay trong tiện ích.\n• Chọn được thư mục lưu bất kỳ, dùng được trên mọi máy.",
+    "version":  "1.5.1",
+    "notes":  "• Sửa lỗi \"Không ghi được file\" làm dừng cả hàng chờ: tự ghi lại khi file đang bị chương trình khác giữ, không phải tải lại từ đầu.\n• Video chỉ xuất hiện trong thư mục khi đã tải xong.",
     "files":  {
                   "CAI-NUT-MO-THU-MUC.cmd":  "0d8723d18b79a12c93e77a634ee74ca662938da4f50d33936a45305709cef76e",
                   "download.html":  "98b360901a2d7ecdda560cb9bcbe2a736c37c424a62d2f027f9fc77bb28ee7c6",
-                  "download.js":  "5e36238d3fef9ffc76269fe9e80c63a120b73b913535d28c713c35b1381ec9f7",
-                  "HUONG-DAN.txt":  "d2c328d07d266128f3639704d3c1879a72deb93c3a343cbd43546defb80f6326",
+                  "download.js":  "2ea8a4466913a6bc3a66a53d6a515d4122121683c9fccb8b27344d97f1c87e73",
+                  "HUONG-DAN.txt":  "c5d32321a84e8807070a734679fa969e6ebc8458e90776e17eba0ab7a534a9ac",
                   "library.js":  "a2d3f036f07a098160bea4d243f714ccb75138bc2e1048ff664c76a47f91c223",
-                  "manifest.json":  "b6a91c83bbbb1309c35ee89fa4ae2ea48204c4d5caddb27fa202d929ac126734",
+                  "manifest.json":  "83af69b48ba7603bfd7fef30975ae6c10053cbc93e90169785ffeb331522c8ca",
                   "page.js":  "d911c24efdc4063520b76a7ab2575dbf23e0b49743ae1e604b4bea85c170ff77",
                   "popup.css":  "63fec1fa6d27bb5b86ec46a44cc6f3bc81044bdb0cf49b36fc340ecfa7e9f65b",
                   "popup.html":  "e0add942b82388e1cbde29da3c634d6d4181b9523ec2566a56849072664d7f26",

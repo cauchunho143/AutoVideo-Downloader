@@ -2,7 +2,7 @@
 // This tab fetches the videos and writes them into the chosen folder itself. It does not use
 // chrome.downloads.download(): Chrome drops the requested sub-folder as soon as another
 // installed extension listens to onDeterminingFilename.
-const SLOTS=3,TRIES=4,STALL_MS=60000,FOLDER='Video TOOL WAN';
+const SLOTS=3,TRIES=4,STALL_MS=60000,PART=16*1024*1024,FOLDER='Video TOOL WAN';
 const el=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let batch=null,root=null,library=null,running=0;
@@ -36,7 +36,7 @@ function hold(notice){
 }
 
 // ─── One video ───────────────────────────────────────────────────────
-async function freeName(day,dayName,name,size){
+async function freeName(day,dayName,name){
   const stem=name.replace(/\.mp4$/i,'');
   for(let n=0;;n++){
     const file=n?stem+' ('+n+').mp4':stem+'.mp4';
@@ -52,46 +52,68 @@ async function freeName(day,dayName,name,size){
     reserved.delete(mark);
   }
 }
+// Another program (Explorer thumbnails, antivirus, a video player) may hold a new file for a
+// moment, and Chrome then refuses to finish it. The video is already here, so only the writing
+// is repeated; the last attempts use another file name.
+async function writeVideo(video,name){
+  const waits=[500,1500,3000,5000,8000],marks=[];
+  try{
+    for(let n=0;;n++){
+      const dayName=dayFolder(),day=await root.getDirectoryHandle(dayName,{create:true});
+      const slot=await freeName(day,dayName,name);
+      marks.push(slot.mark);
+      let writer;
+      try{
+        const handle=await day.getFileHandle(slot.file,{create:true});
+        writer=await handle.createWritable();
+        await writer.write(video);
+        await writer.close();
+        writer=null;
+        if((await handle.getFile()).size!==video.size)throw new Error('File trên ổ đĩa không đủ dung lượng');
+        return dayName+'/'+slot.file;
+      }catch(e){
+        await writer?.abort().catch(()=>{});
+        await day.removeEntry(slot.file).catch(()=>{});
+        if(n>=waits.length||['NotAllowedError','QuotaExceededError','NotFoundError'].includes(e.name))throw e;
+        console.warn('Ghi lại lần '+(n+1)+': '+slot.file,e);
+        if(n<2)reserved.delete(marks.pop());
+        await sleep(waits[n]);
+      }
+    }
+  }finally{marks.forEach(m=>reserved.delete(m));}
+}
 async function fetchTo(t,url,name,size){
   const abort=new AbortController();
   let timer;
   const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>abort.abort(),STALL_MS);};
   const network=e=>{throw new Failure(abort.signal.aborted?'Mạng đứng quá lâu':'Lỗi mạng: '+e.message,true);};
-  let slot,day,writer;
   try{
     alive();
     const r=await fetch(url,{credentials:'include',cache:'no-store',signal:abort.signal}).catch(network);
     if(!r.ok)throw new Failure(r.status===403?'Drive từ chối (có thể hết lượt tải)':'Drive báo lỗi '+r.status,r.status>=500||r.status===429);
     if(/text\/html|application\/xhtml/i.test(r.headers.get('content-type')||''))throw new Failure('Drive trả về trang xác nhận',false);
-    const dayName=dayFolder();
-    day=await root.getDirectoryHandle(dayName,{create:true});
-    slot=await freeName(day,dayName,name,size);
-    const handle=await day.getFileHandle(slot.file,{create:true});
-    writer=await handle.createWritable();
-    const reader=r.body.getReader();
-    let got=0;
+    // Nothing appears in the folder until the whole video is here. Blobs, unlike arrays,
+    // can be moved out of memory by the browser.
+    const reader=r.body.getReader(),blobs=[];
+    let got=0,part=[],partSize=0;
     for(;;){
       alive();
       const {done,value}=await reader.read().catch(network);
       if(done)break;
       got+=value.length;
       if(got>size)break;
-      await writer.write(value);
+      part.push(value);partSize+=value.length;
+      if(partSize>=PART){blobs.push(new Blob(part));part=[];partSize=0;}
       progress.set(t.id,got/size);
     }
+    clearTimeout(timer);
     if(got!==size)throw new Failure('Dung lượng không khớp',true);
-    await writer.close();
-    writer=null;
-    if((await handle.getFile()).size!==size)throw new Failure('File trên ổ đĩa không đủ dung lượng',true);
-    return dayName+'/'+slot.file;
+    return await writeVideo(new Blob([...blobs,...part]),name);
   }catch(e){
     abort.abort();
-    await writer?.abort().catch(()=>{});
-    if(slot)await day.removeEntry(slot.file).catch(()=>{});
     throw e;
   }finally{
     clearTimeout(timer);
-    if(slot)reserved.delete(slot.mark);
     progress.delete(t.id);
   }
 }
@@ -128,7 +150,7 @@ async function handleVideo(t){
       if(e.name==='NotAllowedError'){hold('Cần cho phép lại quyền ghi vào thư mục.');batch.waitingFolder=true;await showFolder();}
       else if(e.name==='QuotaExceededError')hold('Ổ đĩa đã đầy. Dọn bớt rồi bấm Tiếp tục.');
       else if(e.name==='NotFoundError')hold('Không thấy thư mục lưu. Kiểm tra ổ đĩa hoặc bấm Đổi thư mục, rồi bấm Tiếp tục.');
-      else hold('Không ghi được file ('+(e.message||e.name)+'). Kiểm tra ổ đĩa rồi bấm Tiếp tục.');
+      else hold('Không ghi được file ('+(e.message||e.name)+'). File có thể đang bị chương trình khác giữ: đóng cửa sổ thư mục video rồi bấm Tiếp tục.');
       return 'later';
     }
   }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AutoVideo • Tải video",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Tải các video Drive đã hoàn thành trên AutoVideo vào thư mục theo ngày và kiểm tra dung lượng từng file.",
   "minimum_chrome_version": "122",
   "permissions": [
